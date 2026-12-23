@@ -9,11 +9,11 @@ import ProjectCard from '@/components/ProjectCard'
 import Seo from '@/components/Seo'
 import Tags from '@/components/Tags'
 import { DownloadIcon } from '@/components/Icons'
-import { cv, email, personalProjects, services, workProjects } from '@/data/site'
+import { cv, email, personalProjects, services, workApps } from '@/data/site'
 import profilePic from '../../public/images/profile/farkhan777.png'
 import lightBulb from '../../public/images/svgs/miscellaneous_icons_1.svg'
 
-const featured = [workProjects[0], workProjects[1], personalProjects[0], personalProjects[1]]
+const featured = [workApps[0], workApps[1], personalProjects[0], personalProjects[1]]
 
 export default function Home() {
   return (
@@ -66,7 +66,7 @@ export default function Home() {
         <Layout className='!pt-20'>
           <h2 className='font-bold text-5xl text-center mb-14 md:text-4xl md:mb-10 xs:text-3xl'>Selected Projects</h2>
           <div className='grid grid-cols-2 gap-x-16 gap-y-20 lg:gap-x-10 md:grid-cols-1 md:gap-y-14'>
-            {featured.map((project) => <ProjectCard key={project.title} {...project} />)}
+            {featured.map((project) => <ProjectCard key={project.title} {...project} tools={project.tools.slice(0, 4)} />)}
           </div>
           <div className='mt-20 text-center'>
             <Link href='/projects' className='text-lg font-semibold underline underline-offset-4'>See all projects</Link>

@@ -1,6 +1,27 @@
 // All the text on the site lives here, so updating it does not require touching the components.
-import infraPortal from '../../public/images/projects/infra-portal.png'
-import laporin from '../../public/images/projects/laporin.png'
+import portalHome from '../../public/images/work/portal-home.webp'
+import portalLogin from '../../public/images/work/portal-login.webp'
+import portalCatalog from '../../public/images/work/portal-catalog.webp'
+import portalTicket from '../../public/images/work/portal-ticket.webp'
+import portalDesk from '../../public/images/work/portal-desk.webp'
+import portalChange from '../../public/images/work/portal-change.webp'
+import portalCost from '../../public/images/work/portal-cost.webp'
+import portalSchedule from '../../public/images/work/portal-schedule.webp'
+import portalReports from '../../public/images/work/portal-reports.webp'
+import laporinHome from '../../public/images/work/laporin-home.webp'
+import laporinLogin from '../../public/images/work/laporin-login.webp'
+import laporinList from '../../public/images/work/laporin-list.webp'
+import laporinDocument from '../../public/images/work/laporin-document.webp'
+import laporinSignature from '../../public/images/work/laporin-signature.webp'
+import laporinLog from '../../public/images/work/laporin-log.webp'
+import monitoringArt from '../../public/images/work/monitoring.svg'
+import netboxArt from '../../public/images/work/netbox.svg'
+import wifiArt from '../../public/images/work/wifi.svg'
+import migrationArt from '../../public/images/work/migration.svg'
+import voiceArt from '../../public/images/work/contact-center.svg'
+import segmentationArt from '../../public/images/work/segmentation.svg'
+import vpnArt from '../../public/images/work/vpn.svg'
+import branchesArt from '../../public/images/work/branches.svg'
 import skdAcademy from '../../public/images/projects/skd-academy.png'
 import covid from '../../public/images/projects/lp-monitor-covid-19.jpg'
 import bootcamp from '../../public/images/projects/online_learning.png'
@@ -147,21 +168,53 @@ export const education = {
   text: 'Minor in Software Engineering. Graduated with a GPA of 3.98 out of 4.00.',
 }
 
-export const workProjects = [
+// Apps built at Equity Life Indonesia. The code is private, so the page shows screenshots with sample data.
+export const workApps = [
   {
     title: 'Infra Portal',
-    img: infraPortal,
+    img: portalHome,
     summary: 'One place to request servers, network ports, Wi-Fi and VPN accounts, with online approval and automatic server cost calculation.',
-    tools: ['TypeScript', 'Next.js', 'PostgreSQL'],
+    tools: ['TypeScript', 'Next.js', 'Bun', 'Elysia.js', 'PostgreSQL', 'Active Directory'],
     note: 'Internal app, shown with sample data',
+    shots: [
+      { img: portalHome, caption: 'Home page with every service in one place' },
+      { img: portalLogin, caption: 'Sign in with an office account' },
+      { img: portalCatalog, caption: 'Service catalog' },
+      { img: portalCost, caption: 'New server request with a live cost estimate' },
+      { img: portalChange, caption: 'Change request waiting for approval' },
+      { img: portalSchedule, caption: 'Change schedule' },
+      { img: portalDesk, caption: 'Service desk queue' },
+      { img: portalTicket, caption: 'Helpdesk ticket' },
+      { img: portalReports, caption: 'Service reports' },
+    ],
   },
   {
     title: 'LaporIn',
-    img: laporin,
+    img: laporinHome,
     summary: 'Incident reports that people fill in on the page, sign in turn, and export to Word or PDF.',
-    tools: ['TypeScript', 'Next.js', 'PostgreSQL'],
+    tools: ['TypeScript', 'Next.js', 'Bun', 'Elysia.js', 'PostgreSQL', 'Active Directory'],
     note: 'Internal app, shown with sample data',
+    shots: [
+      { img: laporinHome, caption: 'Home page with reports waiting for a signature' },
+      { img: laporinLogin, caption: 'Sign in with an office account' },
+      { img: laporinList, caption: 'Report list with risk level and signing progress' },
+      { img: laporinDocument, caption: 'Signed report, ready to export to PDF or Word' },
+      { img: laporinSignature, caption: 'Saved signature' },
+      { img: laporinLog, caption: 'Activity log' },
+    ],
   },
+]
+
+// Infrastructure work at Equity Life Indonesia. The pictures are drawings, not the real network.
+export const workInfrastructure = [
+  { title: 'Server Migration', img: migrationArt, summary: 'Led the move of more than 50 servers from VMware to a new HCI cluster, in phases, without changing firewall rules or routing.', tools: ['VMware', 'Sangfor HCI'] },
+  { title: 'Office Wi-Fi Renewal', img: wifiArt, summary: 'Replaced mixed access points with one Wi-Fi 7 network. Staff sign in with their own account and guests get a separate network.', tools: ['Ruijie', '802.1X', 'RADIUS'] },
+  { title: 'Central Monitoring', img: monitoringArt, summary: 'Deployed Zabbix to watch servers, network devices and internet links from one place, replacing PRTG.', tools: ['Zabbix', 'SNMP', 'Linux'] },
+  { title: 'Network Inventory', img: netboxArt, summary: 'Set up NetBox as the single record of devices, racks and IP addresses.', tools: ['NetBox', 'Linux'] },
+  { title: 'Contact Center Move', img: voiceArt, summary: 'Moved the voice gateway and servers to head office and connected a new SIP trunk provider.', tools: ['Cisco', 'SIP Trunk', 'NAT'] },
+  { title: 'Test Network Segmentation', img: segmentationArt, summary: 'Limited which systems in the test environment can reach each other, based on an agreed access matrix.', tools: ['Fortinet', 'VLAN'] },
+  { title: 'Remote Access VPN', img: vpnArt, summary: 'Building a new VPN for people who work outside the office, with an alert to the IT team when someone signs in.', tools: ['Fortinet', 'IPsec', 'Telegram'], status: 'In progress' },
+  { title: 'Branch Connectivity', img: branchesArt, summary: 'Maintain the routing and VPN tunnels between head office, the branches and the recovery site.', tools: ['MikroTik', 'Fortinet', 'IPsec'] },
 ]
 
 export const personalProjects = [
