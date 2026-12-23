@@ -11,7 +11,7 @@ const Logo = () => {
             
             whileHover={{
                 backgroundColor: ["#121212", "#30E3CA","#FF2E63","#B1B2FF","#30E3CA", "#121212"],
-                transition:{duration:1, repeat: Infinity}
+                transition:{duration:4, repeat: Infinity, ease: 'linear'}
             }}
             
             >FHF</MotionLink>

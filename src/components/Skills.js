@@ -22,22 +22,27 @@ const Skills = () => (
       ))}
     </ul>
 
-    <div className='relative mx-auto w-full max-w-[860px] aspect-square rounded-full bg-circularLight dark:bg-circularDark lg:hidden'>
-      <div className='absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 flex items-center justify-center rounded-full font-semibold bg-dark text-light dark:bg-light dark:text-dark'>FHF</div>
+    <motion.div
+      className='relative mx-auto w-full max-w-[860px] aspect-square rounded-full bg-circularLight dark:bg-circularDark lg:hidden'
+      initial='hidden' whileInView='shown' viewport={{ once: true, amount: 0.25 }}
+    >
       {skillGroups.map((group, g) => group.skills.map((name, i) => {
         const angle = ((rings[g].start + (360 / group.skills.length) * i) * Math.PI) / 180
+        const left = rings[g].rx * Math.cos(angle)
+        const top = rings[g].ry * Math.sin(angle)
         return (
+          // The outer box covers the whole circle, so moving it by a percentage follows the circle's size.
           <motion.div
-            key={name} className='absolute z-10 w-0 h-0 flex items-center justify-center'
-            initial={{ left: '50%', top: '50%', opacity: 0 }}
-            whileInView={{ left: `${(50 + rings[g].rx * Math.cos(angle)).toFixed(2)}%`, top: `${(50 + rings[g].ry * Math.sin(angle)).toFixed(2)}%`, opacity: 1 }}
-            viewport={{ once: true, amount: 0 }} transition={{ duration: 1 }}
+            key={name} className='absolute inset-0 pointer-events-none'
+            variants={{ hidden: { opacity: 0, x: '0%', y: '0%' }, shown: { opacity: 1, x: `${left.toFixed(2)}%`, y: `${top.toFixed(2)}%` } }}
+            transition={{ duration: 0.8, ease: 'easeOut', delay: g * 0.12 }}
           >
-            <span className={`whitespace-nowrap rounded-full border border-solid py-2 px-4 font-semibold ${styles[g]}`}>{name}</span>
+            <span className={`pointer-events-auto absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-solid py-2 px-4 font-semibold ${styles[g]}`}>{name}</span>
           </motion.div>
         )
       }))}
-    </div>
+      <div className='absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 flex items-center justify-center rounded-full font-semibold bg-dark text-light dark:bg-light dark:text-dark'>FHF</div>
+    </motion.div>
 
     <div className='hidden lg:flex flex-col gap-10'>
       {skillGroups.map((group, g) => (

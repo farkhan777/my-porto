@@ -52,7 +52,7 @@ export default function Home() {
           <div className='grid grid-cols-3 gap-10 xl:gap-8 lg:grid-cols-1'>
             {services.map(({ title, text, tools }, i) => (
               <motion.div
-                key={title} initial={{ y: 40 }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.08 }}
+                key={title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45, ease: 'easeOut', delay: i * 0.08 }}
                 className='rounded-2xl border border-solid border-dark p-8 border-r-8 border-b-8 dark:border-light xl:p-6'
               >
                 <h3 className='font-bold text-2xl mb-3 xl:text-xl'>{title}</h3>

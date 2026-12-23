@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import Image from 'next/image'
-import { useInView, useMotionValue, useSpring } from 'framer-motion'
+import { animate, motion, useInView, useReducedMotion } from 'framer-motion'
 import AnimatedText from '@/components/AnimatedText'
 import Layout from '@/components/Layout'
 import Seo from '@/components/Seo'
@@ -11,19 +11,20 @@ import profilePic from '../../public/images/profile/farkhan777.png'
 
 const AnimatedNumber = ({ value, decimals = 0 }) => {
   const ref = useRef(null)
-  const motionValue = useMotionValue(0)
-  const springValue = useSpring(motionValue, { duration: 2000 })
   const isInView = useInView(ref, { once: true })
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
-    if (isInView) motionValue.set(value)
-  }, [isInView, value, motionValue])
+    if (!isInView || reduceMotion) return undefined
+    const controls = animate(0, value, {
+      duration: 1.2,
+      ease: 'easeOut',
+      onUpdate: (latest) => { if (ref.current) ref.current.textContent = latest.toFixed(decimals) },
+    })
+    return () => controls.stop()
+  }, [isInView, reduceMotion, value, decimals])
 
-  useEffect(() => springValue.on('change', (latest) => {
-    if (ref.current) ref.current.textContent = Math.min(latest, value).toFixed(decimals)
-  }), [springValue, value, decimals])
-
-  return <span ref={ref}>{value.toFixed(decimals)}</span>
+  return <span ref={ref} className='tabular-nums'>{value.toFixed(decimals)}</span>
 }
 
 const About = () => (
@@ -56,10 +57,10 @@ const About = () => (
           </div>
           <div className='col-span-2 flex flex-col items-end justify-between xl:col-span-8 xl:flex-row xl:items-start md:order-3'>
             {stats.map(({ value, suffix, decimals, label }) => (
-              <div key={label} className='flex flex-col items-end xl:items-center xl:flex-1'>
+              <motion.div key={label} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.4 }} className='flex flex-col items-end xl:items-center xl:flex-1'>
                 <span className='text-6xl font-bold md:text-5xl sm:text-4xl xs:text-3xl'><AnimatedNumber value={value} decimals={decimals} />{suffix}</span>
                 <span className='text-lg font-medium text-dark/75 dark:text-light/75 text-right xl:text-center md:text-base sm:text-sm'>{label}</span>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

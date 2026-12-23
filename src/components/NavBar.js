@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Logo from './Logo'
 import { useRouter } from 'next/router'
 import { GithubIcon, LinkedInIcon, DribbbleIcon, InstaIcon, SunIcon, MoonIcon } from './Icons'
-import {motion} from "framer-motion"
+import { AnimatePresence, motion } from "framer-motion"
 import useThemeSwitcher from "./hooks/useThemeSwitcher"
 
 const CustomLink = ({href, title, className=""}) => {
@@ -47,7 +47,7 @@ const NavBar = () => {
     }
 
     return (
-        <header className='w-full px-32 py-8 font-medium flex items-center justify-between dark:text-light relative z-10 lg:px-16 md:px-12 sm:px-8'>
+        <header className='w-full px-32 py-8 font-medium flex items-center justify-between dark:text-light relative z-30 lg:px-16 md:px-12 sm:px-8'>
             
             <button className='flex-col justify-center items-center hidden lg:flex w-10 h-10 -ml-2' onClick={handleClick} aria-label='Menu' aria-expanded={isOpen}>
                 <span className={`bg-dark dark:bg-light transition-all duration-300 ease-out block h-0.5 w-6 rounded-sm ${isOpen ? 'rotate-45 translate-y-1' : '-translate-y-0.5'}`}></span>
@@ -75,9 +75,9 @@ const NavBar = () => {
                 </nav>
             </div>
 
-            {
-                isOpen ?
-                <motion.div initial={{scale: 0, opacity:0, x: "-50%", y: "-50%"}} animate={{scale:1, opacity:1}} className='min-w-[90vw] flex flex-col justify-between z-30 items-center fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-dark/90 dark:bg-light/75 rounded-lg backdrop-blur-md py-32'>
+            <AnimatePresence>
+                {isOpen && (
+                <motion.div initial={{scale: 0.92, opacity: 0, x: "-50%", y: "-50%"}} animate={{scale: 1, opacity: 1, x: "-50%", y: "-50%"}} exit={{scale: 0.92, opacity: 0, x: "-50%", y: "-50%"}} transition={{duration: 0.2, ease: 'easeOut'}} className='min-w-[90vw] flex flex-col justify-between z-30 items-center fixed top-1/2 left-1/2 bg-dark/90 dark:bg-light/75 rounded-lg backdrop-blur-md py-32'>
                     <nav className='flex items-center flex-col justify-center'>
                         <CustomMobileLink href="/" title="Home" className='' toggle={handleClick}/>
                         <CustomMobileLink href="/about" title="About" className='' toggle={handleClick} />
@@ -96,8 +96,8 @@ const NavBar = () => {
                         </button>
                     </nav>
                 </motion.div>
-                : null
-            }
+                )}
+            </AnimatePresence>
 
             <div className='absolute left-[50%] top-2 translate-x-[-50%]'>
                 <Logo />
